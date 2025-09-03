@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prática com Vetores em JavaScript</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #4CAF50, #2E8B57);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .description {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .content {
+            padding: 25px;
+        }
+        
+        .instructions {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .instructions h3 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            line-height: 1.6;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        
+        #add-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        #add-btn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        #divide-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        #divide-btn:hover {
+            background-color: #0b7dda;
+            transform: translateY(-2px);
+        }
+        
+        #clear-btn {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        #clear-btn:hover {
+            background-color: #d32f2f;
+            transform: translateY(-2px);
+        }
+        
+        .output-container {
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid #2196F3;
+        }
+        
+        .output-container h3 {
+            color: #2196F3;
+            margin-bottom: 15px;
+        }
+        
+        #numbers-display {
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #e3f2fd;
+            border-radius: 5px;
+        }
+        
+        #result {
+            font-size: 18px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .error {
+            color: #d32f2f;
+            background-color: #ffebee;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 600px) {
+            .button-group {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Prática com Vetores em JavaScript</h1>
+            <p class="description">Insira dois números inteiros positivos e visualize o resultado da divisão</p>
+        </header>
+        
+        <div class="content">
+            <div class="instructions">
+                <h3>Instruções:</h3>
+                <ol>
+                    <li>Digite dois números inteiros positivos nos campos abaixo</li>
+                    <li>Clique em "Adicionar Números" para armazená-los no vetor</li>
+                    <li>Clique em "Realizar Divisão" para ver o resultado da divisão</li>
+                    <li>Use "Limpar Tudo" para reiniciar o processo</li>
+                </ol>
+            </div>
+            
+            <div class="input-group">
+                <label for="number-input">Digite um número inteiro positivo:</label>
+                <input type="number" id="number-input" placeholder="Ex: 10" min="1" step="1">
+            </div>
+            
+            <div class="button-group">
+                <button id="add-btn">Adicionar Números</button>
+                <button id="divide-btn">Realizar Divisão</button>
+                <button id="clear-btn">Limpar Tudo</button>
+            </div>
+            
+            <div class="error" id="error-message"></div>
+            
+            <div class="output-container">
+                <h3>Números no Vetor:</h3>
+                <div id="numbers-display">Nenhum número adicionado ainda</div>
+                
+                <h3>Resultado da Divisão:</h3>
+                <div id="result"></div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Desenvolvido para prática de manipulação de vetores em JavaScript</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Variáveis globais
+            const numbers = []; // Vetor para armazenar os números
+            const numberInput = document.getElementById('number-input');
+            const addBtn = document.getElementById('add-btn');
+            const divideBtn = document.getElementById('divide-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const numbersDisplay = document.getElementById('numbers-display');
+            const resultDiv = document.getElementById('result');
+            const errorMessage = document.getElementById('error-message');
+            
+            // Função para adicionar números ao vetor
+            function addNumber() {
+                // Limpar mensagens de erro
+                errorMessage.style.display = 'none';
+                
+                // Validar entrada
+                const value = numberInput.value.trim();
+                
+                if (value === '') {
+                    showError('Por favor, digite um número.');
+                    return;
+                }
+                
+                const number = parseInt(value);
+                
+                if (isNaN(number) || number <= 0) {
+                    showError('Por favor, digite um número inteiro positivo válido.');
+                    return;
+                }
+                
+                // Adicionar número ao vetor se ainda não tiver dois números
+                if (numbers.length < 2) {
+                    numbers.push(number);
+                    updateNumbersDisplay();
+                    numberInput.value = '';
+                    
+                    // Se já temos dois números, desabilitar a adição
+                    if (numbers.length === 2) {
+                        numberInput.disabled = true;
+                        addBtn.disabled = true;
+                    }
+                }
+            }
+            
+            // Função para realizar a divisão
+            function divideNumbers() {
+                // Limpar mensagens de erro
+                errorMessage.style.display = 'none';
+                
+                // Verificar se temos dois números
+                if (numbers.length !== 2) {
+                    showError('É necessário adicionar exatamente dois números para realizar a divisão.');
+                    return;
+                }
+                
+                // Realizar a divisão
+                const dividend = numbers[0];
+                const divisor = numbers[1];
+                const quotient = dividend / divisor;
+                
+                // Exibir o resultado
+                resultDiv.innerHTML = `
+                    <strong>${dividend} ÷ ${divisor} = ${quotient.toFixed(2)}</strong><br>
+                    <span>Dividendo: ${dividend}</span><br>
+                    <span>Divisor: ${divisor}</span><br>
+                    <span>Quociente: ${quotient.toFixed(2)}</span>
+                `;
+                resultDiv.style.display = 'block';
+            }
+            
+            // Função para limpar tudo
+            function clearAll() {
+                numbers.length = 0;
+                numberInput.value = '';
+                numberInput.disabled = false;
+                addBtn.disabled = false;
+                numbersDisplay.textContent = 'Nenhum número adicionado ainda';
+                resultDiv.style.display = 'none';
+                errorMessage.style.display = 'none';
+            }
+            
+            // Função para atualizar a exibição dos números
+            function updateNumbersDisplay() {
+                if (numbers.length === 0) {
+                    numbersDisplay.textContent = 'Nenhum número adicionado ainda';
+                } else {
+                    numbersDisplay.textContent = `Números no vetor: [${numbers.join(', ')}]`;
+                }
+            }
+            
+            // Função para exibir mensagens de erro
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+            }
+            
+            // Event listeners
+            addBtn.addEventListener('click', addNumber);
+            divideBtn.addEventListener('click', divideNumbers);
+            clearBtn.addEventListener('click', clearAll);
+            
+            // Permitir adicionar números pressionando Enter
+            numberInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addNumber();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
